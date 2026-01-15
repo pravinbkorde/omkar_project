@@ -1,0 +1,776 @@
+﻿<Window x:Class="WpfLoginApp.Dashboard"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Hospital Dashboard"
+        Height="650"
+        Width="1200"
+        WindowStartupLocation="CenterScreen"
+        Background="#F0F4F8"
+        TextOptions.TextFormattingMode="Display"
+        TextOptions.TextRenderingMode="ClearType"
+        UseLayoutRounding="True"
+        SnapsToDevicePixels="True"
+        RenderOptions.BitmapScalingMode="HighQuality"
+        RenderOptions.EdgeMode="Unspecified">
+
+    <!-- ================= Styles (Must be before usage) ================= -->
+    <Window.Resources>
+
+        <!-- Color Brushes -->
+        <SolidColorBrush x:Key="PrimaryColor" Color="#2563EB"/>
+        <SolidColorBrush x:Key="SecondaryColor" Color="#1E40AF"/>
+        <SolidColorBrush x:Key="SidebarColor" Color="#1F2937"/>
+        <SolidColorBrush x:Key="SidebarHover" Color="#374151"/>
+        <SolidColorBrush x:Key="CardBackground" Color="White"/>
+        <SolidColorBrush x:Key="TextPrimary" Color="#1F2937"/>
+        <SolidColorBrush x:Key="TextSecondary" Color="#6B7280"/>
+
+        <!-- Sidebar Button Style -->
+        <Style x:Key="SidebarButton" TargetType="Button">
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+            <Setter Property="Height" Value="50"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontFamily" Value="Segoe UI"/>
+            <Setter Property="Margin" Value="5,3"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border" 
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="8"
+                                Padding="15,10">
+                            <ContentPresenter HorizontalAlignment="Left"
+                                              VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#374151"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#4B5563"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Dashboard Card Style -->
+        <Style x:Key="DashboardCard" TargetType="Button">
+            <Setter Property="Height" Value="140"/>
+            <Setter Property="Margin" Value="10"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontFamily" Value="Segoe UI"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="Foreground" Value="#1F2937"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="cardBorder" 
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="12"
+                                BorderBrush="#E5E7EB"
+                                BorderThickness="1"
+                                Padding="20">
+                            <Border.Effect>
+                                <DropShadowEffect Color="#000000" 
+                                                  BlurRadius="10" 
+                                                  ShadowDepth="2" 
+                                                  Opacity="0.1"/>
+                            </Border.Effect>
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="cardBorder" Property="BorderBrush" Value="#2563EB"/>
+                                <Setter TargetName="cardBorder" Property="Effect">
+                                    <Setter.Value>
+                                        <DropShadowEffect Color="#2563EB" 
+                                                          BlurRadius="15" 
+                                                          ShadowDepth="3" 
+                                                          Opacity="0.2"/>
+                                    </Setter.Value>
+                                </Setter>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="cardBorder" Property="Background" Value="#F8FAFC"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Stats Card Style -->
+        <Style x:Key="StatsCard" TargetType="Border">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="CornerRadius" Value="12"/>
+            <Setter Property="Padding" Value="20"/>
+            <Setter Property="Margin" Value="0,0,15,0"/>
+            <Setter Property="Effect">
+                <Setter.Value>
+                    <DropShadowEffect Color="#000000" 
+                                      BlurRadius="10" 
+                                      ShadowDepth="2" 
+                                      Opacity="0.08"/>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+    </Window.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="250"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- ================= Sidebar ================= -->
+        <Border Grid.Column="0" Background="#1F2937">
+            <Border.Effect>
+                <DropShadowEffect Color="#000000" 
+                                  BlurRadius="20" 
+                                  ShadowDepth="5" 
+                                  Opacity="0.15"
+                                  Direction="0"/>
+            </Border.Effect>
+
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- Logo/Header -->
+                <StackPanel Grid.Row="0" Margin="20,25,20,30">
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                        <Border Background="#3B82F6" 
+                                CornerRadius="8" 
+                                Width="40" 
+                                Height="40"
+                                Margin="0,0,10,0">
+                            <TextBlock Text="H" 
+                                       FontSize="20" 
+                                       FontWeight="Bold"
+                                       Foreground="White"
+                                       HorizontalAlignment="Center" 
+                                       VerticalAlignment="Center"/>
+                        </Border>
+                        <TextBlock Text="MediCare"
+                                   Foreground="White"
+                                   FontSize="24"
+                                   FontWeight="Bold"
+                                   FontFamily="Segoe UI"
+                                   VerticalAlignment="Center"/>
+                    </StackPanel>
+                    <TextBlock Text="Hospital Management"
+                               Foreground="#9CA3AF"
+                               FontSize="12"
+                               HorizontalAlignment="Center"
+                               Margin="0,5,0,0"/>
+                </StackPanel>
+
+                <!-- Navigation Buttons -->
+                <StackPanel Grid.Row="1" Margin="10,0">
+
+                    <TextBlock Text="MAIN MENU"
+                               Foreground="#6B7280"
+                               FontSize="11"
+                               FontWeight="SemiBold"
+                               Margin="15,0,0,10"/>
+
+                    <Button Style="{StaticResource SidebarButton}"
+                            Click="AddPatient_Click">
+                        <StackPanel Orientation="Horizontal">
+                            <Border Background="#3B82F6" 
+                                    CornerRadius="6" 
+                                    Width="28" 
+                                    Height="28"
+                                    Margin="0,0,12,0">
+                                <TextBlock Text="+" 
+                                           FontSize="16" 
+                                           FontWeight="Bold"
+                                           Foreground="White"
+                                           HorizontalAlignment="Center" 
+                                           VerticalAlignment="Center"/>
+                            </Border>
+                            <TextBlock Text="Add Patient" 
+                                       VerticalAlignment="Center"
+                                       FontSize="14"/>
+                        </StackPanel>
+                    </Button>
+                    <!-- Add this after the Add Patient button in the sidebar -->
+                    <Button Style="{StaticResource SidebarButton}"
+        Click="AddDoctor_Click">
+                        <StackPanel Orientation="Horizontal">
+                            <Border Background="#06B6D4" 
+                CornerRadius="6" 
+                Width="28" 
+                Height="28"
+                Margin="0,0,12,0">
+                                <TextBlock Text="D" 
+                       FontSize="12" 
+                       FontWeight="Bold"
+                       Foreground="White"
+                       HorizontalAlignment="Center" 
+                       VerticalAlignment="Center"/>
+                            </Border>
+                            <TextBlock Text="Manage Doctors" 
+                   VerticalAlignment="Center"
+                   FontSize="14"/>
+                        </StackPanel>
+                    </Button>
+
+                    <Button Style="{StaticResource SidebarButton}"
+                            Click="Appointments_Click">
+                        <StackPanel Orientation="Horizontal">
+                            <Border Background="#10B981" 
+                                    CornerRadius="6" 
+                                    Width="28" 
+                                    Height="28"
+                                    Margin="0,0,12,0">
+                                <TextBlock Text="A" 
+                                           FontSize="12" 
+                                           FontWeight="Bold"
+                                           Foreground="White"
+                                           HorizontalAlignment="Center" 
+                                           VerticalAlignment="Center"/>
+                            </Border>
+                            <TextBlock Text="Appointments" 
+                                       VerticalAlignment="Center"
+                                       FontSize="14"/>
+                        </StackPanel>
+                    </Button>
+
+                    <Button Style="{StaticResource SidebarButton}"
+                            Click="OPD_Click">
+                        <StackPanel Orientation="Horizontal">
+                            <Border Background="#F59E0B" 
+                                    CornerRadius="6" 
+                                    Width="28" 
+                                    Height="28"
+                                    Margin="0,0,12,0">
+                                <TextBlock Text="O" 
+                                           FontSize="12" 
+                                           FontWeight="Bold"
+                                           Foreground="White"
+                                           HorizontalAlignment="Center" 
+                                           VerticalAlignment="Center"/>
+                            </Border>
+                            <TextBlock Text="Out-Patient Dept" 
+                                       VerticalAlignment="Center"
+                                       FontSize="14"/>
+                        </StackPanel>
+                    </Button>
+
+                    <Button Style="{StaticResource SidebarButton}"
+                            Click="IPD_Click">
+                        <StackPanel Orientation="Horizontal">
+                            <Border Background="#8B5CF6" 
+                                    CornerRadius="6" 
+                                    Width="28" 
+                                    Height="28"
+                                    Margin="0,0,12,0">
+                                <TextBlock Text="I" 
+                                           FontSize="12" 
+                                           FontWeight="Bold"
+                                           Foreground="White"
+                                           HorizontalAlignment="Center" 
+                                           VerticalAlignment="Center"/>
+                            </Border>
+                            <TextBlock Text="In-Patient Dept" 
+                                       VerticalAlignment="Center"
+                                       FontSize="14"/>
+                        </StackPanel>
+                    </Button>
+
+                    <Button Style="{StaticResource SidebarButton}"
+                            Click="Billing_Click">
+                        <StackPanel Orientation="Horizontal">
+                            <Border Background="#EF4444" 
+                                    CornerRadius="6" 
+                                    Width="28" 
+                                    Height="28"
+                                    Margin="0,0,12,0">
+                                <TextBlock Text="$" 
+                                           FontSize="12" 
+                                           FontWeight="Bold"
+                                           Foreground="White"
+                                           HorizontalAlignment="Center" 
+                                           VerticalAlignment="Center"/>
+                            </Border>
+                            <TextBlock Text="Billing" 
+                                       VerticalAlignment="Center"
+                                       FontSize="14"/>
+                        </StackPanel>
+                    </Button>
+
+                    <Separator Background="#374151" Margin="10,15"/>
+
+                    <TextBlock Text="SETTINGS"
+                               Foreground="#6B7280"
+                               FontSize="11"
+                               FontWeight="SemiBold"
+                               Margin="15,10,0,10"/>
+
+                    <Button Style="{StaticResource SidebarButton}">
+                        <StackPanel Orientation="Horizontal">
+                            <Border Background="#6B7280" 
+                                    CornerRadius="6" 
+                                    Width="28" 
+                                    Height="28"
+                                    Margin="0,0,12,0">
+                                <TextBlock Text="S" 
+                                           FontSize="12" 
+                                           FontWeight="Bold"
+                                           Foreground="White"
+                                           HorizontalAlignment="Center" 
+                                           VerticalAlignment="Center"/>
+                            </Border>
+                            <TextBlock Text="Settings" 
+                                       VerticalAlignment="Center"
+                                       FontSize="14"/>
+                        </StackPanel>
+                    </Button>
+
+                    <Button Style="{StaticResource SidebarButton}">
+                        <StackPanel Orientation="Horizontal">
+                            <Border Background="#6B7280" 
+                                    CornerRadius="6" 
+                                    Width="28" 
+                                    Height="28"
+                                    Margin="0,0,12,0">
+                                <TextBlock Text="?" 
+                                           FontSize="12" 
+                                           FontWeight="Bold"
+                                           Foreground="White"
+                                           HorizontalAlignment="Center" 
+                                           VerticalAlignment="Center"/>
+                            </Border>
+                            <TextBlock Text="Help" 
+                                       VerticalAlignment="Center"
+                                       FontSize="14"/>
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+
+                <!-- User Profile -->
+                <Border Grid.Row="2" 
+                        Background="#374151" 
+                        CornerRadius="10" 
+                        Margin="15,10,15,20"
+                        Padding="15">
+                    <StackPanel Orientation="Horizontal">
+                        <Border Width="40" 
+                                Height="40" 
+                                CornerRadius="20">
+                            <Border.Background>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                    <GradientStop Color="#3B82F6" Offset="0"/>
+                                    <GradientStop Color="#1D4ED8" Offset="1"/>
+                                </LinearGradientBrush>
+                            </Border.Background>
+                            <TextBlock Text="DA" 
+                                       Foreground="White"
+                                       FontWeight="Bold"
+                                       FontSize="14"
+                                       HorizontalAlignment="Center"
+                                       VerticalAlignment="Center"/>
+                        </Border>
+                        <StackPanel Margin="10,0,0,0" VerticalAlignment="Center">
+                            <TextBlock Text="Dr. Admin"
+                                       Foreground="White"
+                                       FontWeight="SemiBold"
+                                       FontSize="13"/>
+                            <TextBlock Text="Administrator"
+                                       Foreground="#9CA3AF"
+                                       FontSize="11"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </Border>
+
+        <!-- ================= Main Content ================= -->
+        <ScrollViewer Grid.Column="1" 
+                      VerticalScrollBarVisibility="Auto"
+                      HorizontalScrollBarVisibility="Disabled">
+            <Border Padding="30">
+                <StackPanel>
+
+                    <!-- Header -->
+                    <Grid Margin="0,0,0,25">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="Welcome Back!"
+                                       FontSize="14"
+                                       Foreground="#6B7280"
+                                       FontFamily="Segoe UI"/>
+                            <TextBlock Text="Hospital Dashboard"
+                                       FontSize="28"
+                                       FontWeight="Bold"
+                                       Foreground="#1F2937"
+                                       FontFamily="Segoe UI"/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="1" 
+                                    Orientation="Horizontal"
+                                    VerticalAlignment="Center">
+                            <Border Background="White" 
+                                    CornerRadius="8" 
+                                    Padding="12,10"
+                                    Margin="0,0,10,0">
+                                <Border.Effect>
+                                    <DropShadowEffect Color="#000000" 
+                                                      BlurRadius="8" 
+                                                      ShadowDepth="1" 
+                                                      Opacity="0.08"/>
+                                </Border.Effect>
+                                <TextBlock Text="Calendar" 
+                                           FontSize="12" 
+                                           Foreground="#6B7280"/>
+                            </Border>
+                            <Border Background="White" 
+                                    CornerRadius="8" 
+                                    Padding="12,10">
+                                <Border.Effect>
+                                    <DropShadowEffect Color="#000000" 
+                                                      BlurRadius="8" 
+                                                      ShadowDepth="1" 
+                                                      Opacity="0.08"/>
+                                </Border.Effect>
+                                <TextBlock Text="Notifications" 
+                                           FontSize="12" 
+                                           Foreground="#6B7280"/>
+                            </Border>
+                        </StackPanel>
+                    </Grid>
+
+                    <!-- Stats Cards -->
+                    <UniformGrid Rows="1" Columns="5" Margin="0,0,0,25">
+
+                        <Border Style="{StaticResource StatsCard}">
+                            <StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <Border Background="#DBEAFE" 
+                                            CornerRadius="8" 
+                                            Width="45" Height="45">
+                                        <TextBlock Text="P" 
+                                                   FontSize="18"
+                                                   FontWeight="Bold"
+                                                   Foreground="#3B82F6"
+                                                   HorizontalAlignment="Center" 
+                                                   VerticalAlignment="Center"/>
+                                    </Border>
+                                </StackPanel>
+                                <TextBlock Text="1,234"
+                                           FontSize="24"
+                                           FontWeight="Bold"
+                                           Foreground="#1F2937"
+                                           Margin="0,10,0,2"/>
+                                <TextBlock Text="Total Patients"
+                                           FontSize="12"
+                                           Foreground="#6B7280"/>
+                            </StackPanel>
+                        </Border>
+                        <!-- Add this as a new stats card (you might need to change UniformGrid Columns to 5) -->
+                        <Border Style="{StaticResource StatsCard}">
+                            <StackPanel>
+                                <Border Background="#E0F2FE" 
+                CornerRadius="8" 
+                Width="45" Height="45">
+                                    <TextBlock Text="D" 
+                       FontSize="18"
+                       FontWeight="Bold"
+                       Foreground="#06B6D4"
+                       HorizontalAlignment="Center" 
+                       VerticalAlignment="Center"/>
+                                </Border>
+                                <TextBlock Text="45"
+                   FontSize="24"
+                   FontWeight="Bold"
+                   Foreground="#1F2937"
+                   Margin="0,10,0,2"/>
+                                <TextBlock Text="Total Doctors"
+                   FontSize="12"
+                   Foreground="#6B7280"/>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource StatsCard}">
+                            <StackPanel>
+                                <Border Background="#D1FAE5" 
+                                        CornerRadius="8" 
+                                        Width="45" Height="45">
+                                    <TextBlock Text="A" 
+                                               FontSize="18"
+                                               FontWeight="Bold"
+                                               Foreground="#10B981"
+                                               HorizontalAlignment="Center" 
+                                               VerticalAlignment="Center"/>
+                                </Border>
+                                <TextBlock Text="56"
+                                           FontSize="24"
+                                           FontWeight="Bold"
+                                           Foreground="#1F2937"
+                                           Margin="0,10,0,2"/>
+                                <TextBlock Text="Today Appointments"
+                                           FontSize="12"
+                                           Foreground="#6B7280"/>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource StatsCard}">
+                            <StackPanel>
+                                <Border Background="#FEF3C7" 
+                                        CornerRadius="8" 
+                                        Width="45" Height="45">
+                                    <TextBlock Text="B" 
+                                               FontSize="18"
+                                               FontWeight="Bold"
+                                               Foreground="#F59E0B"
+                                               HorizontalAlignment="Center" 
+                                               VerticalAlignment="Center"/>
+                                </Border>
+                                <TextBlock Text="89"
+                                           FontSize="24"
+                                           FontWeight="Bold"
+                                           Foreground="#1F2937"
+                                           Margin="0,10,0,2"/>
+                                <TextBlock Text="Available Beds"
+                                           FontSize="12"
+                                           Foreground="#6B7280"/>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource StatsCard}" Margin="0">
+                            <StackPanel>
+                                <Border Background="#FEE2E2" 
+                                        CornerRadius="8" 
+                                        Width="45" Height="45">
+                                    <TextBlock Text="$" 
+                                               FontSize="18"
+                                               FontWeight="Bold"
+                                               Foreground="#EF4444"
+                                               HorizontalAlignment="Center" 
+                                               VerticalAlignment="Center"/>
+                                </Border>
+                                <TextBlock Text="$45,670"
+                                           FontSize="24"
+                                           FontWeight="Bold"
+                                           Foreground="#1F2937"
+                                           Margin="0,10,0,2"/>
+                                <TextBlock Text="Revenue Today"
+                                           FontSize="12"
+                                           Foreground="#6B7280"/>
+                            </StackPanel>
+                        </Border>
+
+                    </UniformGrid>
+
+                    <!-- Quick Actions Title -->
+                    <TextBlock Text="Quick Actions"
+                               FontSize="18"
+                               FontWeight="SemiBold"
+                               Foreground="#1F2937"
+                               Margin="0,10,0,15"/>
+
+                    <!-- Dashboard Cards Grid -->
+                    <UniformGrid Rows="3" Columns="3">
+
+                        <Button Style="{StaticResource DashboardCard}"
+                                Click="AddPatient_Click">
+                            <StackPanel HorizontalAlignment="Center">
+                                <Border Background="#DBEAFE" 
+                                        CornerRadius="12" 
+                                        Width="50" Height="50"
+                                        Margin="0,0,0,10">
+                                    <TextBlock Text="+" 
+                                               FontSize="24"
+                                               FontWeight="Bold"
+                                               Foreground="#3B82F6"
+                                               HorizontalAlignment="Center" 
+                                               VerticalAlignment="Center"/>
+                                </Border>
+                                <TextBlock Text="Add Patient"
+                                           HorizontalAlignment="Center"/>
+                                <TextBlock Text="Register new patient"
+                                           FontSize="11"
+                                           Foreground="#6B7280"
+                                           FontWeight="Normal"
+                                           HorizontalAlignment="Center"
+                                           Margin="0,3,0,0"/>
+                            </StackPanel>
+                        </Button>
+                        
+
+                        <Button Style="{StaticResource DashboardCard}"
+                                Click="Appointments_Click">
+                            <StackPanel HorizontalAlignment="Center">
+                                <Border Background="#D1FAE5" 
+                                        CornerRadius="12" 
+                                        Width="50" Height="50"
+                                        Margin="0,0,0,10">
+                                    <TextBlock Text="A" 
+                                               FontSize="20"
+                                               FontWeight="Bold"
+                                               Foreground="#10B981"
+                                               HorizontalAlignment="Center" 
+                                               VerticalAlignment="Center"/>
+                                </Border>
+                                <TextBlock Text="Appointments"
+                                           HorizontalAlignment="Center"/>
+                                <TextBlock Text="Manage schedules"
+                                           FontSize="11"
+                                           Foreground="#6B7280"
+                                           FontWeight="Normal"
+                                           HorizontalAlignment="Center"
+                                           Margin="0,3,0,0"/>
+                            </StackPanel>
+                        </Button>
+                        
+                        
+                        <Button Style="{StaticResource DashboardCard}"
+                                Click="OPD_Click">
+                            <StackPanel HorizontalAlignment="Center">
+                                <Border Background="#FEF3C7" 
+                                        CornerRadius="12" 
+                                        Width="50" Height="50"
+                                        Margin="0,0,0,10">
+                                    <TextBlock Text="O" 
+                                               FontSize="20"
+                                               FontWeight="Bold"
+                                               Foreground="#F59E0B"
+                                               HorizontalAlignment="Center" 
+                                               VerticalAlignment="Center"/>
+                                </Border>
+                                <TextBlock Text="OPD"
+                                           HorizontalAlignment="Center"/>
+                                <TextBlock Text="Out-patient services"
+                                           FontSize="11"
+                                           Foreground="#6B7280"
+                                           FontWeight="Normal"
+                                           HorizontalAlignment="Center"
+                                           Margin="0,3,0,0"/>
+                            </StackPanel>
+                        </Button>
+
+                        <Button Style="{StaticResource DashboardCard}"
+                                Click="IPD_Click">
+                            <StackPanel HorizontalAlignment="Center">
+                                <Border Background="#E0E7FF" 
+                                        CornerRadius="12" 
+                                        Width="50" Height="50"
+                                        Margin="0,0,0,10">
+                                    <TextBlock Text="I" 
+                                               FontSize="20"
+                                               FontWeight="Bold"
+                                               Foreground="#8B5CF6"
+                                               HorizontalAlignment="Center" 
+                                               VerticalAlignment="Center"/>
+                                </Border>
+                                <TextBlock Text="IPD"
+                                           HorizontalAlignment="Center"/>
+                                <TextBlock Text="In-patient services"
+                                           FontSize="11"
+                                           Foreground="#6B7280"
+                                           FontWeight="Normal"
+                                           HorizontalAlignment="Center"
+                                           Margin="0,3,0,0"/>
+                            </StackPanel>
+                        </Button>
+                        
+
+                        <Button Style="{StaticResource DashboardCard}"
+                                Click="Billing_Click">
+                            <StackPanel HorizontalAlignment="Center">
+                                <Border Background="#FEE2E2" 
+                                        CornerRadius="12" 
+                                        Width="50" Height="50"
+                                        Margin="0,0,0,10">
+                                    <TextBlock Text="$" 
+                                               FontSize="20"
+                                               FontWeight="Bold"
+                                               Foreground="#EF4444"
+                                               HorizontalAlignment="Center" 
+                                               VerticalAlignment="Center"/>
+                                </Border>
+                                <TextBlock Text="Billing"
+                                           HorizontalAlignment="Center"/>
+                                <TextBlock Text="Payments and invoices"
+                                           FontSize="11"
+                                           Foreground="#6B7280"
+                                           FontWeight="Normal"
+                                           HorizontalAlignment="Center"
+                                           Margin="0,3,0,0"/>
+                            </StackPanel>
+                        </Button>
+
+                        <Button Style="{StaticResource DashboardCard}">
+                            <StackPanel HorizontalAlignment="Center">
+                                <Border Background="#F3E8FF" 
+                                        CornerRadius="12" 
+                                        Width="50" Height="50"
+                                        Margin="0,0,0,10">
+                                    <TextBlock Text="R" 
+                                               FontSize="20"
+                                               FontWeight="Bold"
+                                               Foreground="#A855F7"
+                                               HorizontalAlignment="Center" 
+                                               VerticalAlignment="Center"/>
+                                </Border>
+                                <TextBlock Text="Reports"
+                                           HorizontalAlignment="Center"/>
+                                <TextBlock Text="View analytics"
+                                           FontSize="11"
+                                           Foreground="#6B7280"
+                                           FontWeight="Normal"
+                                           HorizontalAlignment="Center"
+                                           Margin="0,3,0,0"/>
+                            </StackPanel>
+                        </Button>
+                        <!-- Add this in the UniformGrid for Quick Actions -->
+                        <Button Style="{StaticResource DashboardCard}"
+        Click="AddDoctor_Click">
+                            <StackPanel HorizontalAlignment="Center">
+                                <Border Background="#E0F2FE" 
+                CornerRadius="12" 
+                Width="50" Height="50"
+                Margin="0,0,0,10">
+                                    <TextBlock Text="D" 
+                       FontSize="20"
+                       FontWeight="Bold"
+                       Foreground="#06B6D4"
+                       HorizontalAlignment="Center" 
+                       VerticalAlignment="Center"/>
+                                </Border>
+                                <TextBlock Text="Manage Doctors"
+                   HorizontalAlignment="Center"/>
+                                <TextBlock Text="Add and manage doctors"
+                   FontSize="11"
+                   Foreground="#6B7280"
+                   FontWeight="Normal"
+                   HorizontalAlignment="Center"
+                   Margin="0,3,0,0"/>
+                            </StackPanel>
+                        </Button>
+
+                    </UniformGrid>
+
+                </StackPanel>
+            </Border>
+        </ScrollViewer>
+    </Grid>
+</Window>

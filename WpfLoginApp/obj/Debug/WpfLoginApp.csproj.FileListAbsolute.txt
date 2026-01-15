@@ -1,0 +1,76 @@
+C:\Users\PRAVIN\source\repos\WpfLoginApp\WpfLoginApp\bin\Debug\WpfLoginApp.exe.config
+C:\Users\PRAVIN\source\repos\WpfLoginApp\WpfLoginApp\bin\Debug\WpfLoginApp.exe
+C:\Users\PRAVIN\source\repos\WpfLoginApp\WpfLoginApp\bin\Debug\WpfLoginApp.pdb
+C:\Users\PRAVIN\source\repos\WpfLoginApp\WpfLoginApp\obj\Debug\WpfLoginApp.csproj.AssemblyReference.cache
+C:\Users\PRAVIN\source\repos\WpfLoginApp\WpfLoginApp\obj\Debug\Dashboard.g.cs
+C:\Users\PRAVIN\source\repos\WpfLoginApp\WpfLoginApp\obj\Debug\MainWindow.g.cs
+C:\Users\PRAVIN\source\repos\WpfLoginApp\WpfLoginApp\obj\Debug\App.g.cs
+C:\Users\PRAVIN\source\repos\WpfLoginApp\WpfLoginApp\obj\Debug\WpfLoginApp_MarkupCompile.cache
+C:\Users\PRAVIN\source\repos\WpfLoginApp\WpfLoginApp\obj\Debug\WpfLoginApp_MarkupCompile.lref
+C:\Users\PRAVIN\source\repos\WpfLoginApp\WpfLoginApp\obj\Debug\Dashboard.baml
+C:\Users\PRAVIN\source\repos\WpfLoginApp\WpfLoginApp\obj\Debug\MainWindow.baml
+C:\Users\PRAVIN\source\repos\WpfLoginApp\WpfLoginApp\obj\Debug\WpfLoginApp.g.resources
+C:\Users\PRAVIN\source\repos\WpfLoginApp\WpfLoginApp\obj\Debug\WpfLoginApp.Properties.Resources.resources
+C:\Users\PRAVIN\source\repos\WpfLoginApp\WpfLoginApp\obj\Debug\WpfLoginApp.csproj.GenerateResource.cache
+C:\Users\PRAVIN\source\repos\WpfLoginApp\WpfLoginApp\obj\Debug\WpfLoginApp.csproj.CoreCompileInputs.cache
+C:\Users\PRAVIN\source\repos\WpfLoginApp\WpfLoginApp\obj\Debug\WpfLoginApp.exe
+C:\Users\PRAVIN\source\repos\WpfLoginApp\WpfLoginApp\obj\Debug\WpfLoginApp.pdb
+C:\Users\PRAVIN\source\repos\WpfLoginApp\WpfLoginApp\obj\Debug\AddPatientWindow.baml
+C:\Users\PRAVIN\source\repos\WpfLoginApp\WpfLoginApp\obj\Debug\AddPatientWindow.g.cs
+C:\Users\PRAVIN\source\repos\WpfLoginApp\WpfLoginApp\bin\Debug\System.Data.SQLite.dll
+C:\Users\PRAVIN\source\repos\WpfLoginApp\WpfLoginApp\bin\Debug\System.Data.SQLite.xml
+C:\Users\PRAVIN\source\repos\WpfLoginApp\WpfLoginApp\obj\Debug\WpfLogin.7CA49961.Up2Date
+C:\Users\PRAVIN\source\repos\WpfLoginApp\WpfLoginApp\obj\Debug\PatientManagementWindow.baml
+C:\Users\PRAVIN\source\repos\WpfLoginApp\WpfLoginApp\obj\Debug\PatientManagementWindow.g.cs
+C:\Users\Naik's\Desktop\SynapseHms\synapse-HMS\WpfLoginApp\bin\Debug\WpfLoginApp.exe.config
+C:\Users\Naik's\Desktop\SynapseHms\synapse-HMS\WpfLoginApp\bin\Debug\WpfLoginApp.exe
+C:\Users\Naik's\Desktop\SynapseHms\synapse-HMS\WpfLoginApp\bin\Debug\WpfLoginApp.pdb
+C:\Users\Naik's\Desktop\SynapseHms\synapse-HMS\WpfLoginApp\bin\Debug\System.Data.SQLite.dll
+C:\Users\Naik's\Desktop\SynapseHms\synapse-HMS\WpfLoginApp\bin\Debug\System.Data.SQLite.xml
+C:\Users\Naik's\Desktop\SynapseHms\synapse-HMS\WpfLoginApp\obj\Debug\WpfLoginApp.csproj.AssemblyReference.cache
+C:\Users\Naik's\Desktop\SynapseHms\synapse-HMS\WpfLoginApp\obj\Debug\AddPatientWindow.baml
+C:\Users\Naik's\Desktop\SynapseHms\synapse-HMS\WpfLoginApp\obj\Debug\Dashboard.baml
+C:\Users\Naik's\Desktop\SynapseHms\synapse-HMS\WpfLoginApp\obj\Debug\DoctorManagementWindow.baml
+C:\Users\Naik's\Desktop\SynapseHms\synapse-HMS\WpfLoginApp\obj\Debug\PatientManagementWindow.baml
+C:\Users\Naik's\Desktop\SynapseHms\synapse-HMS\WpfLoginApp\obj\Debug\AddPatientWindow.g.cs
+C:\Users\Naik's\Desktop\SynapseHms\synapse-HMS\WpfLoginApp\obj\Debug\Dashboard.g.cs
+C:\Users\Naik's\Desktop\SynapseHms\synapse-HMS\WpfLoginApp\obj\Debug\DoctorManagementWindow.g.cs
+C:\Users\Naik's\Desktop\SynapseHms\synapse-HMS\WpfLoginApp\obj\Debug\MainWindow.g.cs
+C:\Users\Naik's\Desktop\SynapseHms\synapse-HMS\WpfLoginApp\obj\Debug\PatientManagementWindow.g.cs
+C:\Users\Naik's\Desktop\SynapseHms\synapse-HMS\WpfLoginApp\obj\Debug\App.g.cs
+C:\Users\Naik's\Desktop\SynapseHms\synapse-HMS\WpfLoginApp\obj\Debug\WpfLoginApp_MarkupCompile.cache
+C:\Users\Naik's\Desktop\SynapseHms\synapse-HMS\WpfLoginApp\obj\Debug\WpfLoginApp_MarkupCompile.lref
+C:\Users\Naik's\Desktop\SynapseHms\synapse-HMS\WpfLoginApp\obj\Debug\MainWindow.baml
+C:\Users\Naik's\Desktop\SynapseHms\synapse-HMS\WpfLoginApp\obj\Debug\WpfLoginApp.g.resources
+C:\Users\Naik's\Desktop\SynapseHms\synapse-HMS\WpfLoginApp\obj\Debug\WpfLoginApp.Properties.Resources.resources
+C:\Users\Naik's\Desktop\SynapseHms\synapse-HMS\WpfLoginApp\obj\Debug\WpfLoginApp.csproj.GenerateResource.cache
+C:\Users\Naik's\Desktop\SynapseHms\synapse-HMS\WpfLoginApp\obj\Debug\WpfLoginApp.csproj.CoreCompileInputs.cache
+C:\Users\Naik's\Desktop\SynapseHms\synapse-HMS\WpfLoginApp\obj\Debug\WpfLogin.7CA49961.Up2Date
+C:\Users\Naik's\Desktop\SynapseHms\synapse-HMS\WpfLoginApp\obj\Debug\WpfLoginApp.exe
+C:\Users\Naik's\Desktop\SynapseHms\synapse-HMS\WpfLoginApp\obj\Debug\WpfLoginApp.pdb
+D:\New folder\synapse-HMS-Synape-New\WpfLoginApp\bin\Debug\WpfLoginApp.exe.config
+D:\New folder\synapse-HMS-Synape-New\WpfLoginApp\bin\Debug\WpfLoginApp.exe
+D:\New folder\synapse-HMS-Synape-New\WpfLoginApp\bin\Debug\WpfLoginApp.pdb
+D:\New folder\synapse-HMS-Synape-New\WpfLoginApp\bin\Debug\System.Data.SQLite.dll
+D:\New folder\synapse-HMS-Synape-New\WpfLoginApp\bin\Debug\System.Data.SQLite.xml
+D:\New folder\synapse-HMS-Synape-New\WpfLoginApp\obj\Debug\WpfLoginApp.csproj.AssemblyReference.cache
+D:\New folder\synapse-HMS-Synape-New\WpfLoginApp\obj\Debug\AddPatientWindow.baml
+D:\New folder\synapse-HMS-Synape-New\WpfLoginApp\obj\Debug\Dashboard.baml
+D:\New folder\synapse-HMS-Synape-New\WpfLoginApp\obj\Debug\DoctorManagementWindow.baml
+D:\New folder\synapse-HMS-Synape-New\WpfLoginApp\obj\Debug\PatientManagementWindow.baml
+D:\New folder\synapse-HMS-Synape-New\WpfLoginApp\obj\Debug\AddPatientWindow.g.cs
+D:\New folder\synapse-HMS-Synape-New\WpfLoginApp\obj\Debug\Dashboard.g.cs
+D:\New folder\synapse-HMS-Synape-New\WpfLoginApp\obj\Debug\DoctorManagementWindow.g.cs
+D:\New folder\synapse-HMS-Synape-New\WpfLoginApp\obj\Debug\MainWindow.g.cs
+D:\New folder\synapse-HMS-Synape-New\WpfLoginApp\obj\Debug\PatientManagementWindow.g.cs
+D:\New folder\synapse-HMS-Synape-New\WpfLoginApp\obj\Debug\App.g.cs
+D:\New folder\synapse-HMS-Synape-New\WpfLoginApp\obj\Debug\WpfLoginApp_MarkupCompile.cache
+D:\New folder\synapse-HMS-Synape-New\WpfLoginApp\obj\Debug\WpfLoginApp_MarkupCompile.lref
+D:\New folder\synapse-HMS-Synape-New\WpfLoginApp\obj\Debug\MainWindow.baml
+D:\New folder\synapse-HMS-Synape-New\WpfLoginApp\obj\Debug\WpfLoginApp.g.resources
+D:\New folder\synapse-HMS-Synape-New\WpfLoginApp\obj\Debug\WpfLoginApp.Properties.Resources.resources
+D:\New folder\synapse-HMS-Synape-New\WpfLoginApp\obj\Debug\WpfLoginApp.csproj.GenerateResource.cache
+D:\New folder\synapse-HMS-Synape-New\WpfLoginApp\obj\Debug\WpfLoginApp.csproj.CoreCompileInputs.cache
+D:\New folder\synapse-HMS-Synape-New\WpfLoginApp\obj\Debug\WpfLogin.7CA49961.Up2Date
+D:\New folder\synapse-HMS-Synape-New\WpfLoginApp\obj\Debug\WpfLoginApp.exe
+D:\New folder\synapse-HMS-Synape-New\WpfLoginApp\obj\Debug\WpfLoginApp.pdb
